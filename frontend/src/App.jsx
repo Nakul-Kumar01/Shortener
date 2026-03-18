@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import QRCode from "react-qr-code";  // generate QR svg to show on screen and use in jsx // only in react
 import QRCodeGenerator from "qrcode";  // used to generate downloadable file(png) of QR // in js/react/browser
@@ -11,6 +11,20 @@ function App() {
   const [copied, setCopied] = useState(false);
   const [qrImage, setQrImage] = useState("");
   const [loading, setLoading] = useState(false);
+
+
+  useEffect(() => {    
+
+    const ping = async () => {
+          try{
+            const res = await axios.get(`${API_BASE_URL}/ping`);
+          }
+          catch(err){
+            console.log(err);
+          }
+        }
+        ping();
+  }, []);
 
   const handleShorten = async () => {
     if (!url || loading) return;

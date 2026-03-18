@@ -17,6 +17,12 @@ app.use(
 app.use(express.json());
 
 app.use("/", urlRoutes);
+app.get("/ping", (req, res) => {  // wakeup backend
+  res.status(200).json({
+    status: "ok",
+    message: "Server is running"
+  });
+});
 
 mongoose
   .connect(process.env.MONGO_URI)
