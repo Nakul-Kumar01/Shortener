@@ -43,7 +43,7 @@ function App() {
       setQrImage(qr);
     } catch (err) {
       console.log(err);
-      alert("Something went wrong");
+      alert("Invalid URL");
     } finally {
       setLoading(false);
     }
